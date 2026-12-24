@@ -17,8 +17,20 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - name: Load the signing key, if there is one
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/personal.keystore"
+            echo "KEYSTORE_FILE=$RUNNER_TEMP/personal.keystore" >> "$GITHUB_ENV"
+          fi
       - run: chmod +x gradlew
-      - run: ./gradlew testDebugUnitTest assembleDebug --stacktrace
+      - name: Test and build
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: ./gradlew testDebugUnitTest assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: PortfolioChart-apk

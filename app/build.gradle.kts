@@ -14,14 +14,15 @@ android {
         versionCode = 1
         versionName = "1.0"
     }
-    // One fixed key, so builds from GitHub and Android Studio update each other
-    // and the saved history survives. Keep the repository private.
-    signingConfigs {
-        getByName("debug") {
-            storeFile = file("personal.keystore")
-            storePassword = "personal"
+    // GitHub Actions passes in a private signing key from the repository's secrets.
+    // Without one, Android's usual debug key signs the build.
+    val signingKey = System.getenv("KEYSTORE_FILE")
+    if (signingKey != null) {
+        signingConfigs.getByName("debug") {
+            storeFile = file(signingKey)
+            storePassword = System.getenv("KEYSTORE_PASSWORD")
             keyAlias = "personal"
-            keyPassword = "personal"
+            keyPassword = System.getenv("KEYSTORE_PASSWORD")
         }
     }
     compileOptions {
