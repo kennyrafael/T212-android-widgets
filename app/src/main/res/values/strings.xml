@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Portfolio Chart</string>
+    <string name="widget_description">Your Trading 212 value over time</string>
+    <string name="intro">In Trading 212, create an API key with two permissions: account data, and dividend history. Leave anything that places or cancels orders off. The key is encrypted on this phone and sent only to Trading 212.</string>
+    <string name="key_hint">API key</string>
+    <string name="secret_hint">API secret</string>
+    <string name="demo">Practice account</string>
+    <string name="save">Save and test</string>
+    <string name="chart_shows">The chart widget shows</string>
+    <string name="metric_value">Account value (deposits move it)</string>
+    <string name="metric_profit">Profit or loss (deposits don\'t)</string>
+    <string name="refresh">Refresh now</string>
+    <string name="add_chart">Add chart widget</string>
+    <string name="add_dividends">Add dividends widget</string>
+    <string name="dividends_name">Dividends</string>
+    <string name="dividends_description">Your Trading 212 dividends by month</string>
+    <string name="dividends_loading">Loading dividends…</string>
+    <string name="dividends_none">No dividends in the last 12 months</string>
+    <string name="remove">Remove key</string>
+    <string name="testing">Checking with Trading 212. The first time, loading your dividends can take a minute.</string>
+    <string name="no_key">No key saved yet.</string>
+    <string name="missing_fields">Enter both the key and the secret.</string>
+    <string name="key_removed">Key removed. Your saved history is still here.</string>
+    <string name="cannot_pin">Your launcher can\'t add it from here. Touch and hold the Home screen, then pick Widgets.</string>
+    <string name="p1w">1W</string>
+    <string name="p1m">1M</string>
+    <string name="p3m">3M</string>
+    <string name="p1y">1Y</string>
+    <string name="updating">Updating…</string>
+    <string name="open_setup">Tap to add your key</string>
+    <string name="refresh_icon">Refresh</string>
+</resources>

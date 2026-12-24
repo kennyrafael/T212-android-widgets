@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ground">#FFFFFF</color>
+    <color name="ink">#14181F</color>
+    <color name="ink_soft">#5A6472</color>
+    <color name="chip">#DCE4EE</color>
+    <color name="up">#0B7A4B</color>
+    <color name="down">#C0322B</color>
+    <bool name="light_bars">true</bool>
+</resources>
